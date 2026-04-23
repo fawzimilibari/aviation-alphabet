@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviation Phonetic Alphabet</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0a0f1c, #0f1b2e);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #00d4ff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00d4ff;
+}
+
+.letter {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.word {
+    font-size: 18px;
+    color: #00d4ff;
+}
+
+.pron {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+button {
+    margin-top: 8px;
+    padding: 5px 10px;
+    border: none;
+    background: #00d4ff;
+    color: black;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.quiz {
+    text-align: center;
+    margin: 30px;
+}
+
+.watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 40px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+footer {
+    text-align: center;
+    margin: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="watermark">Mr. Fawzi Milibari</div>
+
+<header>
+<h1>Aviation Phonetic Alphabet</h1>
+<p>Interactive Training Interface</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div class="quiz">
+<h2>Quick Quiz</h2>
+<p id="question"></p>
+<input type="text" id="answer" placeholder="Type answer...">
+<br><br>
+<button onclick="checkAnswer()">Submit</button>
+<p id="result"></p>
+</div>
+
+<footer>
+Prepared by Mr. Fawzi Milibari
+</footer>
+
+<script>
+const data = [
+["A","Alpha","AL-FAH"],["B","Bravo","BRAH-VOH"],
+["C","Charlie","CHAR-LEE"],["D","Delta","DELL-TAH"],
+["E","Echo","ECK-OH"],["F","Foxtrot","FOKS-TROT"],
+["G","Golf","GOLF"],["H","Hotel","HOH-TEL"],
+["I","India","IN-DEE-AH"],["J","Juliett","JEW-LEE-ETT"],
+["K","Kilo","KEY-LOH"],["L","Lima","LEE-MAH"],
+["M","Mike","MIKE"],["N","November","NO-VEM-BER"],
+["O","Oscar","OSS-CAH"],["P","Papa","PAH-PAH"],
+["Q","Quebec","KEH-BECK"],["R","Romeo","ROW-ME-OH"],
+["S","Sierra","SEE-AIR-RAH"],["T","Tango","TANG-GO"],
+["U","Uniform","YOU-NEE-FORM"],["V","Victor","VIK-TAH"],
+["W","Whiskey","WISS-KEY"],["X","X-ray","ECKS-RAY"],
+["Y","Yankee","YANG-KEY"],["Z","Zulu","ZOO-LOO"]
+];
+
+const grid = document.getElementById("grid");
+
+data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="letter">${item[0]}</div>
+        <div class="word">${item[1]}</div>
+        <div class="pron">${item[2]}</div>
+        <button onclick="speak('${item[1]}')">🔊</button>
+    `;
+
+    grid.appendChild(card);
+});
+
+function speak(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.8;
+    speech.pitch = 1;
+    speechSynthesis.speak(speech);
+}
+
+/* Quiz */
+let current;
+
+function newQuestion() {
+    current = data[Math.floor(Math.random()*data.length)];
+    document.getElementById("question").innerText =
+        "What is the phonetic word for letter: " + current[0] + " ?";
+}
+
+function checkAnswer() {
+    const ans = document.getElementById("answer").value.trim().toLowerCase();
+    if(ans === current[1].toLowerCase()){
+        document.getElementById("result").innerText = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerText =
+        "❌ Wrong! Correct answer: " + current[1];
+    }
+    document.getElementById("answer").value="";
+    newQuestion();
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
